@@ -1,3 +1,7 @@
+from sqlalchemy import Column, Integer, String, Text, Float, DateTime, Enum, ForeignKey
+from sqlalchemy.orm import declarative_base
+Base = declarative_base()
+
 class Proposal(Base):
     __tablename__ = "proposals"
     id = Column(Integer, primary_key=True, index=True)
