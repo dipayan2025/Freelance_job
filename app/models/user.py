@@ -1,5 +1,6 @@
 from sqlalchemy import Column, Integer, String, Enum
 from app.database import Base
+from sqlalchemy.orm import relationship
 import enum
 
 class UserRole(str, enum.Enum):
@@ -15,3 +16,4 @@ class User(Base):
     email = Column(String, unique=True, index=True, nullable=False)
     role = Column(Enum(UserRole), default=UserRole.reporter)
     password_hash = Column(String, nullable=False)
+    jobs = relationship("Job", back_populates="client")
