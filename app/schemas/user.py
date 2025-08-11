@@ -6,7 +6,7 @@ class UserCreate(BaseModel):
     username: str
     email: EmailStr
     password: str
-    role: Literal["reporter", "developer", "manager"]
+    role: Literal["client", "freelancer", "admin"]
 
 class UserProfileUpdate(BaseModel):
     full_name: str
@@ -18,7 +18,7 @@ class UserOut(BaseModel):
     id: int
     email: EmailStr
     username: str
-    role: Literal["reporter", "developer", "manager"]
+    role: Literal["client", "freelancer", "admin"]
     class Config:
         from_attributes = True
 

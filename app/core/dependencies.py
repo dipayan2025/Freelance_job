@@ -62,9 +62,17 @@ async def get_current_active_user(current_user: User = Depends(get_current_user)
     return current_user
 
 
-def require_role(role: str):
-    def wrapper(user: User = Depends(get_current_user)):
+from typing import Callable
+from fastapi import Depends, HTTPException, status
+from app.models.user import User
+  # wherever your function is defined
+
+def require_role(role: str) -> Callable:
+    def role_checker(user: User = Depends(get_current_user)) -> User:
         if user.role != role:
-            raise HTTPException(status_code=403, detail=f"Requires {role} role")
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail=f"Requires {role} role"
+            )
         return user
-    return wrapper
+    return role_checker
