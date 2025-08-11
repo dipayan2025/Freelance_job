@@ -8,6 +8,8 @@ class UserCreate(BaseModel):
     password: str
     role: Literal["reporter", "developer", "manager"]
 
+class UserProfileUpdate(BaseModel):
+    full_name: str
 class UserLogin(BaseModel):
     email: EmailStr
     password: str

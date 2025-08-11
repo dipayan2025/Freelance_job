@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends
-from app.core.dependencies import get_current_user, require_role
+from app.core.dependencies import get_current_active_user, get_current_user, require_role
 from app.schemas.user import UserOut
 from app.models.user import User
 
