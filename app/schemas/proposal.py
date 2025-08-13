@@ -12,7 +12,9 @@ class ProposalCreate(BaseModel):
     bid: int
     message: str
     timeline: str
-
+# New schema for decision
+class ProposalDecision(BaseModel):
+    decision: ProposalStatus
 class ProposalOut(BaseModel):
     id: int
     bid: int

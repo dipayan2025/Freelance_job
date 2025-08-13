@@ -9,6 +9,6 @@ router = APIRouter(prefix="/users", tags=["Users"])
 def get_profile(current_user: User = Depends(get_current_user)):
     return current_user
 
-@router.get("/only-developers")
+'''@router.get("/only-developers")
 def dev_only(user: User = Depends(require_role("developer"))):
-    return {"message": f"Welcome Developer {user.username}!"}
+    return {"message": f"Welcome Developer {user.username}!"}'''

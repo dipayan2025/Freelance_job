@@ -1,4 +1,5 @@
 # app/models/proposal.py
+from pydantic import BaseModel
 from sqlalchemy import Column, Integer, ForeignKey, Enum, String, Text
 from sqlalchemy.orm import relationship
 from app.database import Base
@@ -8,6 +9,8 @@ class ProposalStatus(str, enum.Enum):
     PENDING = "pending"
     ACCEPTED = "accepted"
     REJECTED = "rejected"
+class ProposalUpdate(BaseModel):
+    status: ProposalStatus
 
 class Proposal(Base):
     __tablename__ = "proposals"
